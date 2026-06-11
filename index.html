@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>えいご練習帳 Part 3c — 中学３年レベル</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fff9f0; --surface: #ffffff; --surface2: #fff3e0;
+      --border: #ffd580; --accent: #ff7043; --accent2: #ff4081;
+      --accent3: #7c4dff; --gold: #ffb300; --text: #3e2723;
+      --muted: #8d6e63; --green: #00c853; --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      background-image: radial-gradient(circle at 10% 20%, rgba(255,112,67,.06) 0%, transparent 50%), radial-gradient(circle at 90% 80%, rgba(124,77,255,.06) 0%, transparent 50%);
+      color: var(--text);
+      font-family: 'Nunito', 'Hiragino Maru Gothic ProN', sans-serif;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(135deg, #ff7043 0%, #ff4081 50%, #7c4dff 100%);
+      padding: 40px 24px 36px; text-align: center; position: relative; overflow: hidden;
+    }
+    header::before { content: '⭐'; position: absolute; top: 10px; left: 20px; font-size: 2rem; opacity: .4; animation: spin 6s linear infinite; }
+    header::after  { content: '🌟'; position: absolute; top: 14px; right: 24px; font-size: 1.8rem; opacity: .4; animation: spin 8s linear infinite reverse; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .header-deco { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; }
+    .header-deco span { font-size: 1.6rem; }
+    header h1 { font-size: clamp(1.5rem, 5vw, 2.4rem); font-weight: 900; color: #fff; letter-spacing: .04em; text-shadow: 0 3px 0 rgba(0,0,0,.2); }
+    header h1 span { background: #fff; color: #ff4081; padding: 0 10px; border-radius: 8px; display: inline-block; }
+    header p { color: rgba(255,255,255,.9); margin-top: 10px; font-size: 1rem; font-weight: 700; }
+    .header-stars { margin-top: 12px; font-size: 1.2rem; letter-spacing: 4px; }
+    nav {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      padding: 16px 12px; background: #fff; border-bottom: 3px solid #ffd580;
+      position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(255,112,67,.1);
+    }
+    nav a {
+      text-decoration: none; color: var(--muted); font-size: .78rem; font-weight: 800;
+      padding: 7px 12px; border-radius: 20px; border: 2px solid #ffe0b2;
+      background: #fff8f0; transition: all .2s; white-space: nowrap;
+    }
+    nav a:hover, nav a.active { background: var(--accent); color: #fff; border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 4px 0 rgba(255,112,67,.3); }
+    .progress-bar-wrap { max-width: 860px; margin: 24px auto 0; padding: 0 20px; }
+    .progress-info { display: flex; justify-content: space-between; align-items: center; font-size: .9rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+    .progress-info .prog-count { font-size: 1.1rem; color: var(--accent); font-weight: 900; }
+    .progress-bar { height: 14px; background: #ffe0b2; border-radius: 7px; overflow: hidden; border: 2px solid #ffd580; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #ff7043, #ff4081, #7c4dff); border-radius: 7px; transition: width .5s ease; width: 0%; position: relative; }
+    .progress-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent); border-radius: 7px; }
+    main { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
+    .grammar-section { margin-bottom: 56px; }
+    .grammar-section:nth-child(1) { --sc: #ff7043; --sc-bg: #fff3e0; --sc-light: #fff8f0; }
+    .grammar-section:nth-child(2) { --sc: #e91e8c; --sc-bg: #fce4ec; --sc-light: #fdf0f6; }
+    .grammar-section:nth-child(3) { --sc: #7c4dff; --sc-bg: #ede7f6; --sc-light: #f5f0fd; }
+    .grammar-section:nth-child(4) { --sc: #0091ea; --sc-bg: #e3f2fd; --sc-light: #f0f7ff; }
+    .grammar-section:nth-child(5) { --sc: #00bfa5; --sc-bg: #e0f2f1; --sc-light: #f0fbf9; }
+    .grammar-section:nth-child(6) { --sc: #ff6d00; --sc-bg: #fff3e0; --sc-light: #fff8f0; }
+    .grammar-section:nth-child(7) { --sc: #aa00ff; --sc-bg: #f3e5f5; --sc-light: #faf0ff; }
+    .grammar-section:nth-child(8) { --sc: #2e7d32; --sc-bg: #e8f5e9; --sc-light: #f0faf0; }
+    .section-header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; background: var(--sc-bg); border-radius: 20px; padding: 14px 18px; border: 3px solid var(--sc); box-shadow: 0 4px 0 var(--sc); }
+    .section-num { width: 44px; height: 44px; border-radius: 50%; background: var(--sc); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.1rem; color: #fff; flex-shrink: 0; box-shadow: 0 3px 0 rgba(0,0,0,.2); }
+    .section-title { font-size: 1.15rem; font-weight: 900; color: var(--sc); }
+    .section-title small { display: block; font-size: .78rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .section-badge { margin-left: auto; font-size: .8rem; background: #fff; border: 2px solid var(--sc); border-radius: 20px; padding: 4px 12px; color: var(--muted); white-space: nowrap; font-weight: 700; }
+    .section-badge .score { color: var(--sc); font-weight: 900; font-size: 1rem; }
+    .question-card { background: var(--surface); border: 2.5px solid #ffe0b2; border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; transition: all .2s; box-shadow: 0 3px 0 #ffd580; }
+    .question-card:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #ffd580; }
+    .question-card.revealed { border-color: var(--sc); box-shadow: 0 4px 0 var(--sc); }
+    .question-top { display: flex; align-items: flex-start; gap: 12px; padding: 16px 18px; cursor: pointer; user-select: none; background: var(--sc-light, #fff8f0); }
+    .question-card.revealed .question-top { background: var(--sc-bg, #fff3e0); }
+    .q-num { font-size: .75rem; font-weight: 900; color: #fff; background: var(--sc, var(--accent)); border-radius: 20px; padding: 3px 10px; flex-shrink: 0; margin-top: 2px; }
+    .q-jp { flex: 1; font-size: 1rem; line-height: 1.7; font-weight: 700; color: var(--text); }
+    .q-icon { flex-shrink: 0; font-size: 1.3rem; transition: transform .3s; }
+    .question-card.revealed .q-icon { transform: rotate(180deg); }
+    .answer-panel { display: none; border-top: 2px dashed var(--sc, #ffd580); padding: 18px 18px 16px; background: #fff; }
+    .question-card.revealed .answer-panel { display: block; }
+    .ans-label { display: inline-flex; align-items: center; gap: 4px; font-size: .78rem; font-weight: 900; letter-spacing: .06em; color: #fff; background: var(--green); border-radius: 20px; padding: 3px 12px; margin-bottom: 10px; }
+    .ans-text { font-size: 1.15rem; font-weight: 900; color: var(--sc, var(--accent)); margin-bottom: 14px; padding: 10px 16px; background: var(--sc-bg, #fff3e0); border-radius: 12px; border-left: 5px solid var(--sc, var(--accent)); }
+    .exp-label { display: inline-flex; align-items: center; gap: 4px; font-size: .78rem; font-weight: 900; letter-spacing: .06em; color: #fff; background: var(--gold); border-radius: 20px; padding: 3px 12px; margin-bottom: 10px; }
+    .exp-text { font-size: .9rem; color: #5d4037; line-height: 1.8; background: #fffde7; border-radius: 12px; padding: 10px 14px; border: 2px solid #ffe082; }
+    .exp-text strong { color: var(--accent); font-weight: 900; }
+    .exp-text code { background: #fff3e0; color: var(--accent3); padding: 1px 8px; border-radius: 6px; font-family: monospace; font-size: .9em; font-weight: 800; border: 1px solid #ffe0b2; }
+    .section-complete { text-align: center; padding: 16px; background: linear-gradient(135deg, #e8f5e9, #f1f8e9); border: 3px solid var(--green); border-radius: var(--radius); color: #1b5e20; font-weight: 900; font-size: 1rem; margin-top: 12px; display: none; box-shadow: 0 4px 0 rgba(0,200,83,.3); animation: pop .4s ease; }
+    @keyframes pop { 0% { transform: scale(.8); opacity: 0; } 70% { transform: scale(1.05); } 100% { transform: scale(1); opacity: 1; } }
+    .speak-btn { display: inline-flex; align-items: center; gap: 5px; margin-top: 10px; padding: 7px 16px; background: #fff; border: 2.5px solid var(--sc, var(--accent)); border-radius: 20px; color: var(--sc, var(--accent)); font-family: inherit; font-weight: 800; font-size: .88rem; cursor: pointer; transition: all .2s; box-shadow: 0 3px 0 var(--sc, var(--accent)); }
+    .speak-btn:hover { background: var(--sc, var(--accent)); color: #fff; transform: translateY(-2px); box-shadow: 0 5px 0 var(--sc, var(--accent)); }
+    .speak-btn.speaking { background: var(--sc, var(--accent)); color: #fff; animation: pulse .6s ease infinite alternate; }
+    @keyframes pulse { from { opacity: .8; } to { opacity: 1; } }
+    footer { text-align: center; padding: 28px; color: var(--muted); font-size: .85rem; font-weight: 700; border-top: 3px dashed #ffd580; background: #fff8f0; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #fff3e0; }
+    ::-webkit-scrollbar-thumb { background: #ffb74d; border-radius: 4px; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-deco"><span>📚</span><span>✏️</span><span>🌈</span><span>⭐</span><span>🎯</span></div>
+  <h1>えいご練習帳 <span>Part 3c</span></h1>
+  <p>中学３年レベル ✦ 全80問（No.15〜22） ✦ 日本語 → 英語</p>
+  <div class="header-stars">⭐⭐⭐⭐⭐</div>
+</header>
+<nav id="mainNav">
+  <a href="#s15">⑮関係詞 what</a>
+  <a href="#s16">⑯too〜to</a>
+  <a href="#s17">⑰enough〜to</a>
+  <a href="#s18">⑱so〜that</a>
+  <a href="#s19">⑲原型不定詞・知覚</a>
+  <a href="#s20">⑳原型不定詞・使役</a>
+  <a href="#s21">㉑関係副詞 where</a>
+  <a href="#s22">㉒関係副詞 when</a>
+</nav>
+<div class="progress-bar-wrap">
+  <div class="progress-info">
+    <span>🏆 がんばり記録</span>
+    <span class="prog-count" id="progressText">0 / 80 問</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+<main>
+
+<!-- 15. 先行詞を含む関係代名詞 what -->
+<section class="grammar-section" id="s15">
+  <div class="section-header">
+    <div class="section-num">15</div>
+    <div class="section-title">先行詞を含む関係代名詞 what<small>what = the thing(s) which「〜すること・もの」</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s15">0</span>/10</div>
+  </div>
+  <div class="question-card" data-section="s15">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">彼が言ったことを私は信じません。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">I don't believe what he said.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>what</code> は「〜すること・もの」で <code>the thing(s) which</code> と同じ意味。先行詞を含んでいるので <code>the thing</code> は不要。</div></div>
+  </div>
+  <div class="question-card" data-section="s15">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">これが私が欲しいものです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">This is what I want.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>what I want</code>「私が欲しいもの」。<code>what</code> は名詞節として働き、主語・補語・目的語になれる。</div></div>
+  </div>
+  <div class="question-card" data-section="s15">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">彼女が言ったことは本当です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">What she said is true.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>What she said</code> が主語の役割。「〜が言ったことは」は <code>What ~ said</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s15">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">私はあなたが必要としているものを教えてください。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">Please tell me what you need.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>what you need</code>「あなたが必要としているもの」。<code>tell me</code> の目的語として使う。</div></div>
+  </div>
+  <div class="question-card" data-section="s15">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">私は昨日起きたことを知りません。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">I don't know what happened yesterday.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>what happened</code>「起きたこと」。<code>what</code> が主語として機能している。</div></div>
+  </div>
+  <div class="question-card" data-section="s15">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">私が見たものはとても美しかった。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">What I saw was very beautiful.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>What I saw</code> が文の主語。see の過去形は <code>saw</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s15">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">彼女が買ったものはとても高かった。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">What she bought was very expensive.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>What she bought</code> が主語。buy の過去形は <code>bought</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s15">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">彼が書いたものを読みなさい。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">Read what he wrote.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>what he wrote</code>「彼が書いたもの」が <code>read</code> の目的語。</div></div>
+  </div>
+  <div class="question-card" data-section="s15">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">私が欲しいものはシンプルな生活です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">What I want is a simple life.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>What I want</code> が主語で、<code>is a simple life</code> が補語。</div></div>
+  </div>
+  <div class="question-card" data-section="s15">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">私は彼女がしたことが理解できません。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">I can't understand what she did.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>what she did</code>「彼女がしたこと」が <code>understand</code> の目的語。</div></div>
+  </div>
+  <div class="section-complete" id="complete-s15">🎉 関係詞 what 全問クリア！すごい！</div>
+</section>
+
+<!-- 16. too〜to -->
+<section class="grammar-section" id="s16">
+  <div class="section-header">
+    <div class="section-num">16</div>
+    <div class="section-title">too 〜 to …<small>too + 形容詞/副詞 + to V「〜すぎて…できない」</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s16">0</span>/10</div>
+  </div>
+  <div class="question-card" data-section="s16">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">私は疲れすぎて歩けません。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">I am too tired to walk.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>too + 形容詞 + to V</code>「〜すぎて…できない」。<code>too tired to walk</code>「疲れすぎて歩けない」。</div></div>
+  </div>
+  <div class="question-card" data-section="s16">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">その問題は難しすぎて解けませんでした。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">The problem was too difficult to solve.</div><div class="exp-label">💡 解説</div><div class="exp-text">過去の話なので <code>was</code>。<code>too difficult to solve</code>「難しすぎて解けない」。</div></div>
+  </div>
+  <div class="question-card" data-section="s16">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">彼は若すぎてその映画を見られません。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">He is too young to watch the movie.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>too young to watch</code>「若すぎて見られない」。「映画を見る」は <code>watch the movie</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s16">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">私は忙しすぎてランチを食べられませんでした。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">I was too busy to eat lunch.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>too busy to eat</code>「忙しすぎて食べられない」。</div></div>
+  </div>
+  <div class="question-card" data-section="s16">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">このスーツケースは重すぎて運べません。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">This suitcase is too heavy to carry.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>too heavy to carry</code>「重すぎて運べない」。「運ぶ」は <code>carry</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s16">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">彼女は眠すぎて宿題ができませんでした。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">She was too sleepy to do her homework.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>too sleepy to do</code>「眠すぎてできない」。「宿題をする」は <code>do one's homework</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s16">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">その服は高すぎて買えません。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">The clothes are too expensive to buy.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>too expensive to buy</code>「高すぎて買えない」。clothes は複数形 → <code>are</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s16">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">私は興奮しすぎて眠れませんでした。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">I was too excited to sleep.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>too excited to sleep</code>「興奮しすぎて眠れない」。</div></div>
+  </div>
+  <div class="question-card" data-section="s16">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">彼女は速く話しすぎて私には理解できませんでした。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">She spoke too fast for me to understand.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>too ~ for + 人 + to V</code>「人には〜できないほど…すぎる」。<code>for me</code> を to の前に入れる。</div></div>
+  </div>
+  <div class="question-card" data-section="s16">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">その箱は大きすぎてドアを通りません。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">The box is too big to go through the door.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>too big to go through</code>「大きすぎて通れない」。「〜を通る」は <code>go through</code>。</div></div>
+  </div>
+  <div class="section-complete" id="complete-s16">🎉 too〜to 全問クリア！完璧！</div>
+</section>
+
+<!-- 17. enough〜to -->
+<section class="grammar-section" id="s17">
+  <div class="section-header">
+    <div class="section-num">17</div>
+    <div class="section-title">〜 enough to …<small>形容詞/副詞 + enough + to V「〜するのに十分…」</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s17">0</span>/10</div>
+  </div>
+  <div class="question-card" data-section="s17">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">彼女はそのドレスを買えるほどお金を持っています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">She has enough money to buy the dress.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>enough + 名詞 + to V</code> の形も使える。<code>enough money to buy</code>「買えるほど十分なお金」。</div></div>
+  </div>
+  <div class="question-card" data-section="s17">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">彼は一人で旅行できるほど十分に大人です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">He is old enough to travel alone.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>形容詞 + enough + to V</code>「〜するのに十分…だ」。<code>old enough to travel</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s17">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">あなたはこのチームに参加できるほど速いですか？</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">Are you fast enough to join this team?</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>fast enough to join</code>「参加できるほど速い」。疑問文なので <code>Are you</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s17">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">彼女は医者になれるほど十分に賢いです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">She is smart enough to become a doctor.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>smart enough to become</code>「医者になれるほど賢い」。</div></div>
+  </div>
+  <div class="question-card" data-section="s17">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">私は自転車で行けるほど近くに住んでいます。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">I live close enough to go by bike.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>close enough to go</code>「行けるほど近い」。副詞 <code>close</code> + <code>enough</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s17">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">この荷物は一人で持てるほど軽いです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">This luggage is light enough to carry alone.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>light enough to carry</code>「運べるほど軽い」。<code>luggage</code>「荷物」は不可算名詞。</div></div>
+  </div>
+  <div class="question-card" data-section="s17">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">彼はプロになれるほど十分にギターが上手いです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">He plays the guitar well enough to become a pro.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>well enough to become</code> — 副詞 <code>well</code> + <code>enough</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s17">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">彼女はその仕事を得るほど十分な経験があります。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">She has enough experience to get the job.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>enough experience to get</code>「仕事を得るほど十分な経験」。名詞の前に <code>enough</code> を置く形。</div></div>
+  </div>
+  <div class="question-card" data-section="s17">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">私は宿題を終わらせるほど十分な時間があります。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">I have enough time to finish my homework.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>enough time to finish</code>「終わらせるほど十分な時間」。</div></div>
+  </div>
+  <div class="question-card" data-section="s17">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">彼はその部屋を出られるほど十分に回復しました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">He recovered well enough to leave the room.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>well enough to leave</code>「出られるほど十分に（回復した）」。<code>recover</code>「回復する」。</div></div>
+  </div>
+  <div class="section-complete" id="complete-s17">🎉 enough〜to 全問クリア！やったね！</div>
+</section>
+
+<!-- 18. so〜that -->
+<section class="grammar-section" id="s18">
+  <div class="section-header">
+    <div class="section-num">18</div>
+    <div class="section-title">so 〜 that …<small>so + 形容詞/副詞 + that + S + V「とても〜なので…」</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s18">0</span>/10</div>
+  </div>
+  <div class="question-card" data-section="s18">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">彼はとても速く走るので誰も追いつけません。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">He runs so fast that nobody can catch up with him.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>so + 副詞 + that</code>。「追いつく」は <code>catch up with</code>。<code>nobody</code>「誰も〜ない」。</div></div>
+  </div>
+  <div class="question-card" data-section="s18">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">その映画はとても面白かったので2回見ました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">The movie was so interesting that I watched it twice.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>so interesting that</code>「とても面白かったので」。「2回」は <code>twice</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s18">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">彼女はとても上手に歌うので、みんなが驚きました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">She sang so well that everyone was surprised.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>so well that</code>「とても上手なので」。副詞 <code>well</code> を使う。</div></div>
+  </div>
+  <div class="question-card" data-section="s18">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">その問題はとても難しかったので、諦めました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">The problem was so difficult that I gave up.</div><div class="exp-label">💡 解説</div><div class="exp-text">「諦める」は <code>give up</code>、過去形 <code>gave up</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s18">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">彼はとても親切だったので、私は彼が好きになりました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">He was so kind that I came to like him.</div><div class="exp-label">💡 解説</div><div class="exp-text">「〜するようになった」は <code>come to V</code>、過去形 <code>came to</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s18">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">私はとても疲れていたので、すぐに眠ってしまいました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">I was so tired that I fell asleep right away.</div><div class="exp-label">💡 解説</div><div class="exp-text">「眠ってしまう」は <code>fall asleep</code>、過去形 <code>fell asleep</code>。「すぐに」は <code>right away</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s18">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">空気はとても冷たかったので、コートを着ました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">The air was so cold that I put on my coat.</div><div class="exp-label">💡 解説</div><div class="exp-text">「コートを着る」は <code>put on</code>（着用動作）、過去形 <code>put on</code>（put は不規則）。</div></div>
+  </div>
+  <div class="question-card" data-section="s18">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">彼女はとても忙しいので、昼食を食べる時間がありません。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">She is so busy that she has no time to eat lunch.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>has no time to eat</code>「食べる時間がない」。<code>no time</code> で「時間がない」。</div></div>
+  </div>
+  <div class="question-card" data-section="s18">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">その本はとても長かったので、読み終えられませんでした。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">The book was so long that I couldn't finish reading it.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>couldn't finish reading</code>「読み終えられなかった」。<code>finish</code> + -ing に注意。</div></div>
+  </div>
+  <div class="question-card" data-section="s18">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">彼はとても早く起きたので、朝日を見ることができました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">He woke up so early that he could see the sunrise.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>so early that</code>「とても早いので」。「朝日」は <code>sunrise</code>。</div></div>
+  </div>
+  <div class="section-complete" id="complete-s18">🎉 so〜that 全問クリア！すばらしい！</div>
+</section>
+
+<!-- 19. 原型不定詞・知覚 -->
+<section class="grammar-section" id="s19">
+  <div class="section-header">
+    <div class="section-num">19</div>
+    <div class="section-title">原型不定詞・知覚動詞<small>see / hear / feel + O + 動詞の原形「〜が…するのを見る・聞く・感じる」</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s19">0</span>/10</div>
+  </div>
+  <div class="question-card" data-section="s19">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">私は彼が公園で走るのを見ました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">I saw him run in the park.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>see + O + 動詞の原形</code>（to なし！）。<code>him run</code>「彼が走る」。to をつけないのが原形不定詞の特徴。</div></div>
+  </div>
+  <div class="question-card" data-section="s19">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">彼女は誰かが部屋に入るのを聞きました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">She heard someone enter the room.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>hear + O + 動詞の原形</code>。<code>someone enter</code>「誰かが入る」。<code>to enter</code> としないこと。</div></div>
+  </div>
+  <div class="question-card" data-section="s19">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">私は赤ちゃんが泣くのを聞きました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">I heard the baby cry.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>heard the baby cry</code>「赤ちゃんが泣くのを聞いた」。原形 <code>cry</code> — to は不要。</div></div>
+  </div>
+  <div class="question-card" data-section="s19">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">私は彼女がピアノを弾くのを聞きました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">I heard her play the piano.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>heard her play</code>「彼女が弾くのを聞いた」。<code>her</code> は目的格。</div></div>
+  </div>
+  <div class="question-card" data-section="s19">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">彼は誰かが彼の名前を呼ぶのを聞きました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">He heard someone call his name.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>call his name</code>「彼の名前を呼ぶ」。原形 <code>call</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s19">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">私たちは鳥が空を飛ぶのを見ました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">We saw birds fly in the sky.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>saw birds fly</code>「鳥が飛ぶのを見た」。<code>birds</code> が複数でも原形 <code>fly</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s19">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">彼女は子供たちが笑うのを見ました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">She saw the children laugh.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>saw the children laugh</code>「子供たちが笑うのを見た」。</div></div>
+  </div>
+  <div class="question-card" data-section="s19">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">私は何かが私の足に触れるのを感じました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">I felt something touch my foot.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>feel + O + 動詞の原形</code>。<code>felt something touch</code>「何かが触れるのを感じた」。</div></div>
+  </div>
+  <div class="question-card" data-section="s19">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">彼は弟が部屋を出るのを見ました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">He saw his brother leave the room.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>saw his brother leave</code>「弟が出るのを見た」。「部屋を出る」は <code>leave the room</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s19">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">私たちは先生が黒板に書くのを見ました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">We watched the teacher write on the board.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>watch + O + 原形</code> も使える。「黒板に書く」は <code>write on the board</code>。</div></div>
+  </div>
+  <div class="section-complete" id="complete-s19">🎉 原型不定詞・知覚 全問クリア！最高！</div>
+</section>
+
+<!-- 20. 原型不定詞・使役 -->
+<section class="grammar-section" id="s20">
+  <div class="section-header">
+    <div class="section-num">20</div>
+    <div class="section-title">原型不定詞・使役動詞<small>make / let / have + O + 動詞の原形「〜に…させる・させてあげる」</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s20">0</span>/10</div>
+  </div>
+  <div class="question-card" data-section="s20">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">母は私に部屋を掃除させました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">My mother made me clean my room.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>make + O + 動詞の原形</code>「強制的に〜させる」。<code>made me clean</code>「私に掃除させた」。to は不要。</div></div>
+  </div>
+  <div class="question-card" data-section="s20">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">先生は生徒たちを笑わせました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">The teacher made the students laugh.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>made the students laugh</code>「生徒たちを笑わせた」。</div></div>
+  </div>
+  <div class="question-card" data-section="s20">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">彼女は私に座るよう言いました（許可）。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">She let me sit down.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>let + O + 動詞の原形</code>「〜することを許す・させてあげる」。<code>let me sit down</code>「座らせてくれた」。</div></div>
+  </div>
+  <div class="question-card" data-section="s20">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">コーチは私たちに3時間練習させました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">The coach made us practice for three hours.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>made us practice</code>「私たちに練習させた」。「3時間」は <code>for three hours</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s20">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">彼は弟にゲームをさせてあげました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">He let his brother play the game.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>let his brother play</code>「弟にゲームをさせてあげた」。let は許可・放任。</div></div>
+  </div>
+  <div class="question-card" data-section="s20">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">先生は私たちに英語で話させました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">The teacher made us speak in English.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>made us speak</code>「私たちに話させた」。「英語で」は <code>in English</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s20">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">私は彼に私の車を使わせてあげました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">I let him use my car.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>let him use</code>「彼に使わせてあげた」。let は過去形も <code>let</code>（変化なし）。</div></div>
+  </div>
+  <div class="question-card" data-section="s20">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">彼女は息子に早く寝させました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">She made her son go to bed early.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>made her son go to bed</code>「息子を寝させた」。「寝る」は <code>go to bed</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s20">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">上司は彼に早退させてくれました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">The boss let him leave early.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>let him leave early</code>「早退させてくれた（許可）」。</div></div>
+  </div>
+  <div class="question-card" data-section="s20">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">父は私に自転車を修理させました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">My father had me fix the bicycle.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>have + O + 動詞の原形</code>「〜してもらう・させる」。<code>had me fix</code>「私に修理させた」。</div></div>
+  </div>
+  <div class="section-complete" id="complete-s20">🎉 原型不定詞・使役 全問クリア！完璧！</div>
+</section>
+
+<!-- 21. 関係副詞 where -->
+<section class="grammar-section" id="s21">
+  <div class="section-header">
+    <div class="section-num">21</div>
+    <div class="section-title">関係副詞 where<small>先行詞が場所のとき「〜した場所」</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s21">0</span>/10</div>
+  </div>
+  <div class="question-card" data-section="s21">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">これは私が生まれた町です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">This is the town where I was born.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>where</code> は関係副詞で先行詞が場所。<code>the town where I was born</code>「私が生まれた町」。<code>in which</code> に置き換えることもできる。</div></div>
+  </div>
+  <div class="question-card" data-section="s21">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">私は彼女が働いているレストランを知っています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">I know the restaurant where she works.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>the restaurant where she works</code>「彼女が働いているレストラン」。</div></div>
+  </div>
+  <div class="question-card" data-section="s21">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">これが私たちが初めて会った公園です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">This is the park where we first met.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>the park where we first met</code>「私たちが初めて会った公園」。</div></div>
+  </div>
+  <div class="question-card" data-section="s21">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">彼らは動物がたくさんいる国に住んでいます。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">They live in a country where there are many animals.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>a country where there are many animals</code>「動物がたくさんいる国」。</div></div>
+  </div>
+  <div class="question-card" data-section="s21">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">私はコーヒーが美味しいカフェを知っています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">I know a cafe where the coffee is delicious.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>a cafe where the coffee is delicious</code>「コーヒーが美味しいカフェ」。</div></div>
+  </div>
+  <div class="question-card" data-section="s21">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">これは私の祖父が育った村です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">This is the village where my grandfather grew up.</div><div class="exp-label">💡 解説</div><div class="exp-text">「育つ」は <code>grow up</code>、過去形 <code>grew up</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s21">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">これが彼女が毎日練習するスタジアムです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">This is the stadium where she practices every day.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>the stadium where she practices</code>「彼女が練習するスタジアム」。</div></div>
+  </div>
+  <div class="question-card" data-section="s21">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">これは私たちが毎年夏を過ごす海辺です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">This is the beach where we spend every summer.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>the beach where we spend every summer</code>「毎年夏を過ごす海辺」。</div></div>
+  </div>
+  <div class="question-card" data-section="s21">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">私は食べ物が美味しい街に引っ越したいです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">I want to move to a city where the food is delicious.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>a city where the food is delicious</code>。「引っ越す」は <code>move to</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s21">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">これは有名な画家が作品を展示している美術館です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">This is the museum where a famous artist displays their works.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>where a famous artist displays</code>「有名な画家が作品を展示している」。</div></div>
+  </div>
+  <div class="section-complete" id="complete-s21">🎉 関係副詞 where 全問クリア！やったね！</div>
+</section>
+
+<!-- 22. 関係副詞 when -->
+<section class="grammar-section" id="s22">
+  <div class="section-header">
+    <div class="section-num">22</div>
+    <div class="section-title">関係副詞 when<small>先行詞が時を表す語のとき「〜した日・年・頃」</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s22">0</span>/10</div>
+  </div>
+  <div class="question-card" data-section="s22">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">私が子供だった頃のことを覚えています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">I remember the time when I was a child.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>when</code> は先行詞が時（time / day / year など）のとき使う関係副詞。<code>at which</code> に置き換えることもできる。</div></div>
+  </div>
+  <div class="question-card" data-section="s22">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">これが私が初めてピアノを弾いた日です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">This is the day when I first played the piano.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>the day when I first played</code>「私が初めてピアノを弾いた日」。</div></div>
+  </div>
+  <div class="question-card" data-section="s22">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">私は彼女と初めて会った日を忘れません。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">I will never forget the day when I first met her.</div><div class="exp-label">💡 解説</div><div class="exp-text">「決して〜しない」は <code>will never</code>。<code>the day when I first met her</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s22">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">夏は子供たちが最も楽しむ季節です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">Summer is the season when children enjoy themselves the most.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>the season when children enjoy themselves</code>「子供たちが楽しむ季節」。「楽しむ」は <code>enjoy oneself</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s22">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">1990年は私の両親が結婚した年です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">1990 is the year when my parents got married.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>the year when my parents got married</code>「両親が結婚した年」。</div></div>
+  </div>
+  <div class="question-card" data-section="s22">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">4月は新しい学年が始まる月です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">April is the month when the new school year begins.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>the month when the new school year begins</code>「新学年が始まる月」。</div></div>
+  </div>
+  <div class="question-card" data-section="s22">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">私はとても忙しかった時期のことを覚えています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">I remember the time when I was very busy.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>the time when I was very busy</code>「とても忙しかった時期」。</div></div>
+  </div>
+  <div class="question-card" data-section="s22">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">彼女が日本に来た年は2010年です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">The year when she came to Japan is 2010.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>The year when she came</code> が主語。「〜に来る」は <code>come to ~</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s22">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">子供のころ毎日遊んでいた日々を覚えていますか？</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">Do you remember the days when you played every day as a child?</div><div class="exp-label">💡 解説</div><div class="exp-text">先行詞が <code>the days</code>（複数）でも関係副詞は <code>when</code>。「子供として」は <code>as a child</code>。</div></div>
+  </div>
+  <div class="question-card" data-section="s22">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">私が最も悲しかった瞬間は彼が去った時です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel"><div class="ans-label">✅ 答え</div><div class="ans-text">The moment when I was saddest was when he left.</div><div class="exp-label">💡 解説</div><div class="exp-text"><code>the moment when I was saddest</code>「最も悲しかった瞬間」。<code>sad</code> の最上級は <code>saddest</code>。</div></div>
+  </div>
+  <div class="section-complete" id="complete-s22">🎉 関係副詞 when 全問クリア！Part 3c 制覇おめでとう！🏆</div>
+</section>
+
+</main>
+<footer>
+  📚 えいご練習帳 Part 3c — 中学３年レベル ✦ No.15〜22 ✦ 全80問<br>
+  がんばって英語をマスターしよう！💪
+</footer>
+<script>
+  const sectionCounts = {};
+  const TOTAL = 80;
+  function toggle(btn) {
+    const card = btn.closest('.question-card');
+    const section = card.dataset.section;
+    const wasRevealed = card.classList.contains('revealed');
+    card.classList.toggle('revealed');
+    if (!wasRevealed) {
+      sectionCounts[section] = (sectionCounts[section] || 0) + 1;
+      updateScore(section); updateProgress(); checkSectionComplete(section);
+    }
+  }
+  function updateScore(section) {
+    const el = document.getElementById('score-' + section);
+    if (el) el.textContent = sectionCounts[section] || 0;
+  }
+  function updateProgress() {
+    const total = Object.values(sectionCounts).reduce((a, b) => a + b, 0);
+    document.getElementById('progressFill').style.width = Math.min((total / TOTAL) * 100, 100) + '%';
+    document.getElementById('progressText').textContent = total + ' / ' + TOTAL + ' 問';
+  }
+  function checkSectionComplete(section) {
+    if ((sectionCounts[section] || 0) >= 10) {
+      const el = document.getElementById('complete-' + section);
+      if (el) el.style.display = 'block';
+    }
+  }
+  const sections = document.querySelectorAll('.grammar-section');
+  const navLinks = document.querySelectorAll('nav a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const link = document.querySelector('nav a[href="#' + entry.target.id + '"]');
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observer.observe(s));
+  function speak(text, btn) {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US'; utter.rate = 0.85; utter.pitch = 1.0;
+    btn.classList.add('speaking');
+    utter.onend = () => btn.classList.remove('speaking');
+    utter.onerror = () => btn.classList.remove('speaking');
+    window.speechSynthesis.speak(utter);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.ans-text').forEach(el => {
+      const text = el.textContent.trim();
+      const btn = document.createElement('button');
+      btn.className = 'speak-btn'; btn.innerHTML = '🔊 発音を聞く';
+      btn.onclick = (e) => { e.stopPropagation(); speak(text, btn); };
+      el.appendChild(btn);
+    });
+  });
+</script>
+</body>
+</html>
